@@ -23,8 +23,8 @@ void main() {
   final reader = ResumeReader();
 
   group('配置本身', () {
-    test('10 个工具', () {
-      expect(config.tools.length, 10);
+    test('11 个工具', () {
+      expect(config.tools.length, 11);
     });
 
     test('app.tabs 是分类的唯一真相源', () {

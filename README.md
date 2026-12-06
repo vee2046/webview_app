@@ -188,7 +188,7 @@ app/test/
 2. **品牌与命名复用 kmlab_site**。App 正式名 `kmlab Toolbox`（纯英文；站点 `<title>` 是中英混排的「kmlab · 工具」，桌面图标标签用着别扭，故刻意改为纯英文 —— 这是唯一一处不照抄的地方），品牌 token = `kmlab` + `handmade workspace`；图标 = 站内 `favicon.svg`，分类 = 站内四大分类（生活习惯 / 效率清单 / 知识索引 / 其他），工具名 = `html_files.json` 里的原名，线稿图标逐字复用 `DoodleIcon.vue`。`app.brandSource` 把这层对应关系写进配置本身 —— 配置即契约。
 3. **首屏落在「最近」**。打开 App 的动作是「我要接着干活」，不是「我要逛目录」。因此「最近」是一级页面：续接卡 + 常用置顶 + 时间线；首次安装走空状态（给推荐工具 + 去小工具页的出口），绝不留白。
 4. **容器 chrome 四档**。`full` / `auto` / `minimal`（默认）/ `immersive` —— 逐工具指定。immersive 是真全屏（header 与 footer 都不显示），但**必须留顶部热区下滑作为逃生通道**（iOS 没有硬件返回键）。⚠️ Android 上 WebView 是 PlatformView，会盖住 Flutter 的手势层 —— 所以这个边缘手势**由页面 JS 监听后回传**（`KmBridge.edgeSwipeScript`），不是 Flutter 的 `GestureDetector`。
-5. **返回键默认不接管页面内路由**。默认直接回 App 根页面 —— 6 个工具实测确实是单页（0 处 `pushState`）。做成**逐工具开关** `open.routeBackEnabled`（默认 `false`），脑力慢养虽是 hash 路由 SPA 也**不开**（页内已有「回到首页」，保持 8 个工具行为一致）；将来接入多路由 H5，改配置一个字段即可。
+5. **返回键默认不接管页面内路由**。默认直接回 App 根页面 —— 6 个工具实测确实是单页（0 处 `pushState`）。做成**逐工具开关** `open.routeBackEnabled`（默认 `false`），脑力慢养虽是 hash 路由 SPA 也**不开**（页内已有「回到首页」，保持 11 个工具行为一致）；将来接入多路由 H5，改配置一个字段即可。
 6. **顶栏只留一个 ⋯**。刷新、复制链接、浏览器、分享、全屏、固定、导出/导入/清除数据、关于、反馈 —— 12 个动作收进分组 Action Sheet，逐工具可裁剪。
 7. **数据导出 = `.json` 文件 + 系统分享面板**。不走剪贴板（几十 KB 不稳且会被别的 App 读）—— 发微信/飞书/邮件、存「文件」再上云盘一条路走通；换机时反手导入即可恢复。「清除数据」放在 ⋯ 里，但必须二次确认 + 提示先导出。
 8. **配置三来源、双轨加载**。内置快照首屏直出 → 运行时后台静默拉远端 → 失败沿用上次可用配置。断网、服务器挂了，App 都照常能用。
@@ -211,7 +211,7 @@ app/test/
 ## 文档
 
 - [设计文档 docs/DESIGN.md](docs/DESIGN.md) —— 架构、字段全表、品牌对齐表、校验规则、状态设计、18 条设计决策、迭代路线（M1~M5 全部排期 + 5 项跨仓库配合任务）、20 条拍板结果、13 条开发风险、**31 个实跑真 BUG**、iOS / macOS 适配要点（§5.9）、端上 UI 冒烟测试通道（§5.10）、App 级数据管理（§5.11）、拦截层（下载 / 外链，§5.12）、远端配置签名（§4.4.2）、配置 diff 提示（§4.4.3）、灰度发布（§5.13）、分享长图（§5.14）、视图偏好（网格 ⇄ 列表，§5.15）
-- [存储 key 清单 docs/STORAGE_KEYS.md](docs/STORAGE_KEYS.md) —— 8 个工具的真实 localStorage / IndexedDB key + 续接卡摘要算法
+- [存储 key 清单 docs/STORAGE_KEYS.md](docs/STORAGE_KEYS.md) —— 11 个工具的真实 localStorage / IndexedDB key + 续接卡摘要算法
 - [**iOS 上架手册 docs/TESTFLIGHT.md**](docs/TESTFLIGHT.md) —— 逐步骤操作手册（点哪里 / 看到什么 / 错了怎么办）：路线 A 免费自用 + 路线 B 上架 TestFlight + 常见错误速查
 - [设计示意图 prototype/index.html](prototype/index.html) —— 可交互原型
 
@@ -235,7 +235,7 @@ app/test/
 | App 图标（Android mipmap + 自适应 + 单色 + iOS AppIcon） | ✅ 已生成并实机确认（`scripts/generate-icons.sh`，素材 = kmlab favicon）。⚠️ **三份素材缺一不可**：`icon.svg`（完整）/ `icon-foreground.svg`（自适应前景层，无底色）/ `icon-monochrome.svg`（单色层，纯黑）；且 Android API 26+ 用的是 `mipmap-anydpi-v26/ic_launcher.xml`，**只改 mipmap-*/ic_launcher.png 桌面还是 Flutter 默认 logo**（踩过） |
 | release APK 出包 | ✅ 已出（`app-release.apk`，debug key 签名，可侧载） |
 | 下拉刷新（`open.pullToRefresh`） | ✅ 已实现（页面内 JS 监听 + 牛皮纸指示器，真机验证 reload 生效） |
-| 离线 L1：Service Worker | ✅ 已部署并实测（**Android**）：SW 激活 + 页面被接管 + 7 个工具入口全预缓存 + **断网秒开**（`svc wifi disable` 后 H5 完整渲染）；**macOS** 实测 SW 注册成功也有离线；**iOS** 如实显示「此平台不支持（需域名验证）」 |
+| 离线 L1：Service Worker | ✅ 已部署并实测（**Android**）：SW 激活 + 页面被接管 + 8 个工具入口全预缓存 + **断网秒开**（`svc wifi disable` 后 H5 完整渲染）；**macOS** 实测 SW 注册成功也有离线；**iOS** 如实显示「此平台不支持（需域名验证）」 |
 | 原生 Toast（不被 WebView 遮挡） | ✅ 已实现（`km/toast` MethodChannel） |
 | ~~M2 离线 L2 内置副本~~ | 🚫 **取消** —— L2 换 origin 会让 localStorage 与网页版分家（违反 D1 铁律） |
 | iOS 出包验证 | ⏸ **暂缓** —— 代码已跑通（Xcode 16.2；`xcode-select` 指错是根因，见 `scripts/setup-ios.sh`），但**不再投入**（D15） |
@@ -256,6 +256,7 @@ app/test/
 | **chrome 四档** | ✅ `minimal` / `auto` / `immersive` / `full` 全部实跑验证。**`auto` 档已改为常驻、不再自动隐藏**（D17）—— 很多工具内容不满一屏，顶栏凭空消失会让人以为页面坏了；连带删掉 `autoHideDelayMs` / `isAutoChrome` / `scrollScript` / `onScrollDirection`。`immersive` 档真全屏 + 顶部热区边缘下滑唤出工具栏 + 默认不显示进度条（`keepProgressBarInImmersive`） |
 | **数据分离彻底了** | ✅ **站点加工具 / 加分类 / 加图标，现在都只改 json，App 不用重新打包** —— 图标的 SVG 片段也进了远端配置（`app.icons.paths`），Dart 侧用全局注册表 `DoodleIcons.install(...)` 装载（不用改 6 个 `DoodleIcon(...)` 调用点）。以前只有图标的「名字」是数据、「长相」在代码里 |
 | **自动更新改成不依赖站点部署** | ✅ 清单（`update.json`）改放 **GitHub Release**（和 APK 同一个 Release，版本永远一致）→ `releases/latest/download/update.json`。原来放 `kmlab.tech/data/update.json` 的话，**站点不部署就永远拉不到**。workflow 会按 pubspec 自动生成清单并一起上传 |
+| **补齐站点新增的「新闻联播」** | ✅ 站点新增了「新闻联播」子站（`/news/index.html`）和 **`tv` doodle** —— App 侧**一行代码都没改**（图标已外置：`app.icons.paths` 加一条 `tv` 即可），只补了配置里的工具条目 + 图标路径 |
 | **新增「资讯」分类 + NextToken** | ✅ 站点加了第 6 个分类「资讯」（`var(--crayon-blue)`），外链博客 `https://nexttoken.tv/`（支持视频）作为站内第 11 个条目登记；App 侧走 `scripts/sync-categories.py` 同步（页签 6 → 7、工具 9 → 10），NextToken 用便签 doodle + 资讯蓝 |
 | **仓库已上 GitHub** | ✅ `github.com/vee2046/webview_app`（Public）。发版：`./scripts/init-github.sh --release` → 推 main + 打 tag → **GitHub Actions 自动出包 + 发 Release**（不需要个人 token）。Release 资产名固定 `kmlab-toolbox.apk`，稳定直链 `releases/latest/download/kmlab-toolbox.apk` ✅ 已实测可下（53.2MB，`application/vnd.android.package-archive`） |
 | **GitHub 一键发版** | ✅ `scripts/init-github.sh` —— 加 remote → 推 main → `--release` 打 tag → **GitHub Actions 自动出包 + 发 Release**（用 Actions 自带的 token，**不需要个人 token**）。⚠️ 前提：GitHub 上的 `vee2046/webview_app` 空仓库要先手动建好（建仓库要个人凭据，推代码用 SSH 就行） |

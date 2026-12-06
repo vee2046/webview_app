@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-25T07:53:36Z",
+  "generatedAt": "2026-12-06T16:15:12Z",
   "app": {
     "id": "kmlab-toolbox",
     "name": "kmlab",
@@ -79,6 +79,7 @@
         "rocket",
         "podcast",
         "brain",
+        "tv",
         "box"
       ],
       "paths": {
@@ -91,7 +92,8 @@
         "rocket": "<path d=\"M32 7 c9 6 12 15 12 26 v6 l-12 13 l-12 -13 v-6 c0 -11 3 -20 12 -26 z\"/> <circle cx=\"32\" cy=\"27\" r=\"4.6\"/> <path d=\"M20 31 l-8 6 l6 9 M44 31 l8 6 l-6 9\"/> <path d=\"M28.5 52 l-1 6 M35.5 52 l1 6\"/>",
         "podcast": "<rect x=\"24\" y=\"9\" width=\"16\" height=\"26\" rx=\"8\"/> <path d=\"M17 27 a15 15 0 0 0 30 0\"/> <path d=\"M32 42 v10 M24 52 h16\"/> <path d=\"M10 24 a8 8 0 0 0 0 12 M54 24 a8 8 0 0 1 0 12\"/>",
         "brain": "<path d=\"M17 48 C11 48 8 42 10 37 C5 33 6 25 11 22 C12 15 19 11 25 13 C28 8 36 8 39 13 C45 11 52 15 53 22 C58 25 59 33 54 37 C56 42 53 48 47 48 Z\"/> <path d=\"M32 12 V48\"/> <path d=\"M20 27 H28 M22 36 H28 M36 27 H44 M36 36 H42\"/>",
-        "box": "<path d=\"M12 22 l20 -9 l20 9 v22 l-20 9 l-20 -9 z\"/> <path d=\"M12 22 l20 9 l20 -9 M32 31 v22\"/> <path d=\"M22 17.5 l10 4.5 l10 -4.5\"/>"
+        "box": "<path d=\"M12 22 l20 -9 l20 9 v22 l-20 9 l-20 -9 z\"/> <path d=\"M12 22 l20 9 l20 -9 M32 31 v22\"/> <path d=\"M22 17.5 l10 4.5 l10 -4.5\"/>",
+        "tv": "<path d=\"M32 18 v-6\" /> <path d=\"M22 12 L32 6 L42 12\" /> <path d=\"M10 18 h44 a3 3 0 0 1 3 3 v26 a3 3 0 0 1 -3 3 h-44 a3 3 0 0 1 -3 -3 v-26 a3 3 0 0 1 3 -3 z\" /> <path d=\"M14 24 h22 v18 h-22 z\" /> <path d=\"M42 27 h8 M42 34 h8 M42 41 h8\" /> <path d=\"M22 50 l-2 6 M42 50 l2 6\" />"
       },
       "default": "box"
     },
@@ -649,6 +651,47 @@
         },
         "summary": "还没有访问过"
       }
+    },
+    {
+      "id": "xinwenlianbo",
+      "title": "新闻联播",
+      "subtitle": "央视《新闻联播》每日要点与详稿归档",
+      "icon": "tv",
+      "tab": "news",
+      "color": "#3d6b8a",
+      "url": "https://kmlab.tech/news/index.html",
+      "offline": {
+        "enabled": false
+      },
+      "open": {
+        "titleBar": true,
+        "pullToRefresh": true,
+        "chrome": "minimal",
+        "routeBackEnabled": false,
+        "backFallback": "home",
+        "overflowItems": [
+          "reload",
+          "copyLink",
+          "openInBrowser",
+          "share",
+          "fullscreen",
+          "pin",
+          "about",
+          "feedback"
+        ]
+      },
+      "featured": false,
+      "sort": 110,
+      "enabled": true,
+      "resume": {
+        "enabled": false,
+        "mode": "none",
+        "storageKeys": [],
+        "extract": {
+          "kind": "none"
+        },
+        "summary": "还没有访问过"
+      }
     }
   ],
   "webview": {
@@ -751,5 +794,5 @@
     "site": "https://kmlab.tech",
     "note": "数据保存在本机浏览器存储，不上传服务器"
   },
-  "signature": "b1efecfe6a6280279efa300504b4383f5de24546fcd60a613a512c5909a7ac83"
+  "signature": "fbaddb5e2026abaad87e54e7faf9bfb6fd8181c780404306fa72466a26a98fb1"
 }
